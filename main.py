@@ -46,18 +46,6 @@ print("\nValores ausentes após tratamento:\n", df.isna().sum())
 
 # Tratar variáveis categóricas (Building Type → dummies)
 df = pd.get_dummies(df, columns=['building_type'], drop_first=True)
-# Ignorar day_of_week (irrelevante para consumo mensal)
-# Se dados forem diários, agregar para mensal (descomente se necessário):
-# df['date'] = pd.date_range('2025-01-01', periods=len(df), freq='D')  # Simular data
-# df = df.groupby(df['date'].dt.to_period('M')).agg({
-#     'energy_consumption': 'sum',
-#     'square_footage': 'mean',
-#     'num_occupants': 'mean',
-#     'appliances_used': 'mean',
-#     'avg_temperature': 'mean',
-#     'building_type_Commercial': 'max',
-#     'building_type_Industrial': 'max'
-# }).reset_index()
 
 # Verificar tipos após conversão
 print("\nTipos de dados após conversão e dummies:\n", df.dtypes)
@@ -187,4 +175,5 @@ print("- Gestão hospitalar: Ajusta consumo conforme demanda (ex.: mais paciente
 print("Limitações:")
 print("- Dados podem não capturar surtos (ex.: pandemias) ou especificidades de alas hospitalares.")
 print("- Variáveis externas (ex.: preço da energia, manutenção de equipamentos) não estão no modelo.")
+
 print("- Generalização limitada se o dataset for de poucos hospitais ou tipos de unidade.")
